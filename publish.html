@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opublikuj ofertę · DoRoboty.ai</title>
+  <style>
+:root {
+  --sk-fill: rgb(255, 255, 255);
+  --sk-fill-secondary: rgb(250, 250, 252);
+  --sk-fill-tertiary: rgb(245, 245, 247);
+  --sk-body-text: rgb(29, 29, 31);
+  --sk-text-secondary: rgb(110, 110, 115);
+  --sk-text-tertiary: rgb(110, 110, 115);
+  --sk-button-bg: rgb(0, 113, 227);
+  --sk-button-hover: #0076df;
+  --sk-link-blue: rgb(0, 102, 204);
+  --sk-emerald: rgb(0, 128, 9);
+  --sk-emerald-bright: #30D158;
+  --sk-glass: rgba(232, 232, 237, 0.72);
+  --sk-divider: #d2d2d7;
+  --sk-tile-shadow: 8px 8px 16px 0 rgba(0, 0, 0, 0.08);
+  --ai-glow: linear-gradient(135deg, #0894FF 0%, #C959DD 45%, #FF2E54 80%, #FF9004 100%);
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", "Geist Mono", "JetBrains Mono", monospace;
+  --ease-apple: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--sk-button-bg); outline-offset: 2px; }
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  background: var(--sk-body-text);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  border-radius: 980px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  z-index: 2000;
+  transition: top 0.15s ease;
+}
+.skip-link:focus { top: 14px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--sk-fill);
+  color: var(--sk-body-text);
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.4705882353;
+  letter-spacing: -0.022em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Floating Frosted Localnav */
+.localnav-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  transition: padding 0.4s var(--ease-apple);
+}
+.localnav-wrapper.scrolled {
+  padding-top: 12px;
+}
+.localnav-pill {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 100%;
+  height: 52px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  transition: all 0.45s var(--ease-apple);
+}
+.localnav-wrapper.scrolled .localnav-pill {
+  max-width: 1024px;
+  border-radius: 32px;
+  background: var(--sk-glass);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), inset 0 0 0.5px rgba(0, 0, 0, 0.15);
+  padding: 0 20px;
+}
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--sk-body-text);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ai-glow);
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-link-subtle {
+  font-size: 13px;
+  color: var(--sk-body-text);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 980px;
+  background: rgba(0, 0, 0, 0.05);
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.nav-link-subtle:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+.btn-apple-blue {
+  background: var(--sk-button-bg);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 16px;
+  border-radius: 980px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s var(--ease-spring);
+}
+.btn-apple-blue:hover {
+  background: var(--sk-button-hover);
+  transform: scale(1.02);
+}
+
+/* Header Intro */
+.publish-hero {
+  padding: 112px 0 56px;
+  background: var(--sk-fill);
+  text-align: center;
+}
+.hero-eyebrow {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--sk-text-secondary);
+  margin-bottom: 10px;
+}
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 4.8vw, 60px);
+  line-height: 1.06;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--sk-body-text);
+  max-width: 860px;
+  margin: 0 auto 18px;
+}
+.hero-subcopy {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.38;
+  font-weight: 400;
+  color: var(--sk-text-secondary);
+  max-width: 740px;
+  margin: 0 auto;
+}
+.hero-subcopy strong {
+  color: var(--sk-body-text);
+  font-weight: 600;
+}
+
+/* Main Workspace */
+.form-section {
+  background: var(--sk-fill-tertiary);
+  padding: 64px 0 100px;
+}
+.publish-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 36px;
+  align-items: start;
+}
+@media (max-width: 980px) {
+  .publish-grid { grid-template-columns: 1fr; }
+}
+
+.form-card {
+  background: var(--sk-fill);
+  border-radius: 28px;
+  padding: 40px;
+  box-shadow: var(--sk-tile-shadow);
+}
+@media (max-width: 640px) {
+  .form-card { padding: 26px 20px; }
+}
+
+.form-block {
+  padding-bottom: 32px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--sk-divider);
+}
+.form-block:last-of-type {
+  border-bottom: none;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+}
+.block-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sk-text-secondary);
+  margin-bottom: 6px;
+  display: block;
+}
+.block-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--sk-body-text);
+  margin-bottom: 20px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+@media (max-width: 640px) {
+  .field-row { grid-template-columns: 1fr; }
+}
+.field-group {
+  margin-bottom: 18px;
+}
+.field-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--sk-body-text);
+  margin-bottom: 7px;
+}
+.field-hint {
+  font-size: 12.5px;
+  color: var(--sk-text-secondary);
+  margin-top: 6px;
+  line-height: 1.45;
+}
+
+.apple-input, .apple-select, .apple-textarea {
+  width: 100%;
+  background: var(--sk-fill-secondary);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 14px;
+  padding: 13px 16px;
+  font-family: var(--font-text);
+  font-size: 15px;
+  color: var(--sk-body-text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.apple-input:focus, .apple-select:focus, .apple-textarea:focus {
+  background: #FFFFFF;
+  border-color: var(--sk-button-bg);
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.14);
+}
+.apple-textarea {
+  resize: vertical;
+  min-height: 104px;
+  line-height: 1.5;
+}
+
+/* Pill Selector Groups */
+.pill-selector-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.select-pill {
+  background: var(--sk-fill-tertiary);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  color: var(--sk-body-text);
+  padding: 10px 16px;
+  border-radius: 980px;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-spring);
+}
+.select-pill:hover {
+  background: rgba(0, 0, 0, 0.07);
+}
+.select-pill.active {
+  background: var(--sk-body-text);
+  color: #FFFFFF;
+  border-color: var(--sk-body-text);
+}
+
+/* Sticky Right Preview & Summary */
+.sticky-sidebar {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.preview-card {
+  background: var(--sk-fill);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--sk-tile-shadow);
+  transition: transform 0.45s var(--ease-apple), box-shadow 0.45s var(--ease-apple);
+}
+.preview-card:hover {
+  transform: scale(1.018);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.12);
+}
+.preview-top-studio {
+  background: linear-gradient(180deg, #FAFAFC 0%, #F0F0F5 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 26px 28px;
+}
+.preview-bottom-light {
+  padding: 22px 28px;
+  background: #FFFFFF;
+}
+
+.summary-card {
+  background: var(--sk-fill);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: var(--sk-tile-shadow);
+  transition: transform 0.45s var(--ease-apple), box-shadow 0.45s var(--ease-apple);
+}
+.summary-card:hover {
+  transform: scale(1.018);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.12);
+}
+
+.submit-btn-large {
+  width: 100%;
+  background: var(--sk-button-bg);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 16px 28px;
+  border-radius: 980px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s var(--ease-spring);
+  margin-top: 8px;
+}
+.submit-btn-large:hover {
+  background: var(--sk-button-hover);
+  transform: scale(1.01);
+}
+
+/* Confirmation State */
+.success-panel {
+  display: none;
+  background: var(--sk-fill);
+  border-radius: 28px;
+  padding: 48px 40px;
+  box-shadow: var(--sk-tile-shadow);
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto;
+}
+.success-panel.visible {
+  display: block;
+}
+.success-check {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(0, 128, 9, 0.1);
+  color: var(--sk-emerald);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 auto 20px;
+}
+
+footer.apple-footer {
+  background: var(--sk-fill-tertiary);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 48px 0 60px;
+  color: var(--sk-text-secondary);
+  font-size: 12.5px;
+}
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Przejdź do treści</a>
+
+  <!-- Floating Frosted Localnav -->
+  <div id="localnav-wrapper" class="localnav-wrapper">
+    <nav class="localnav-pill">
+      <a href="index.html" class="brand-name">
+        <span class="brand-dot"></span>
+        DoRoboty.ai
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="nav-link-subtle">← Strona główna</a>
+        <a href="index.html#console" class="nav-link-subtle">Inżynierowie</a>
+        <a href="index.html#faq" class="nav-link-subtle">FAQ</a>
+        <a href="#publish-form" class="btn-apple-blue">Opublikuj ofertę</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Header Intro -->
+  <main id="main-content">
+  <section class="publish-hero">
+    <div class="container">
+      <div class="hero-eyebrow">DoRoboty.ai · Publikacja ogłoszenia B2B</div>
+      <h1 class="hero-headline">Opisz, kogo dokładnie szukasz.</h1>
+      <p class="hero-subcopy">
+        Precyzyjny profil technologiczny oraz <strong>jedno pytanie o kompromis architektoniczny</strong> pozwolą odsiać kandydatów bez doświadczenia produkcyjnego jeszcze przed pierwszą rozmową.
+      </p>
+    </div>
+  </section>
+
+  <!-- Form & Live Preview Workspace -->
+  <section id="publish-form" class="form-section">
+    <div class="container">
+      
+      <div id="workspace-grid" class="publish-grid">
+        
+        <!-- LEFT COLUMN: STRUCTURED FORM -->
+        <form id="offer-form" class="form-card" onsubmit="handleOfferSubmit(event)">
+          
+          <!-- BLOCK 1: ROLA I FIRMA -->
+          <div class="form-block">
+            <span class="block-eyebrow">Krok 01 · Profil stanowiska</span>
+            <h2 class="block-title">Dane firmy i poszukiwana rola</h2>
+
+            <div class="field-row">
+              <div>
+                <label class="field-label" for="company-name">Nazwa firmy *</label>
+                <input id="company-name" type="text" class="apple-input" placeholder="np. DeepScale AI Sp. z o.o." required oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="field-label" for="contact-email">E-mail Tech Leada / Rekrutera *</label>
+                <input id="contact-email" type="email" class="apple-input" placeholder="tomasz@firma.ai" required>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="role-title">Nazwa stanowiska *</label>
+              <input id="role-title" type="text" class="apple-input" placeholder="np. Senior AI Inference Engineer" required oninput="updateLivePreview()">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Kategoria roli AI (kalibruje pytanie weryfikacyjne)</label>
+              <div class="pill-selector-grid" id="category-pills">
+                <button type="button" class="select-pill active" data-cat="Build" onclick="selectCategory('Build', this)">Build (LLM / Inference / MLOps)</button>
+                <button type="button" class="select-pill" data-cat="Apply" onclick="selectCategory('Apply', this)">Apply (AI Product / Automatyzacja)</button>
+                <button type="button" class="select-pill" data-cat="Lead" onclick="selectCategory('Lead', this)">Lead (Tech Lead / AI Architect)</button>
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-bottom: 0;">
+              <label class="field-label">Wymagany poziom doświadczenia</label>
+              <div class="pill-selector-grid" id="seniority-pills">
+                <button type="button" class="select-pill" onclick="selectSinglePill('seniority-pills', this); updateLivePreview()">Mid (3–5 lat)</button>
+                <button type="button" class="select-pill active" onclick="selectSinglePill('seniority-pills', this); updateLivePreview()">Senior (5–8 lat)</button>
+                <button type="button" class="select-pill" onclick="selectSinglePill('seniority-pills', this); updateLivePreview()">Staff / Principal (8+ lat)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOCK 2: WYNAGRODZENIE I TRYB PRACY -->
+          <div class="form-block">
+            <span class="block-eyebrow">Krok 02 · Warunki współpracy</span>
+            <h2 class="block-title">Budżet, tryb pracy i lokalizacja</h2>
+
+            <div class="field-row">
+              <div>
+                <label class="field-label" for="salary-min">Stawka od (PLN / mc) *</label>
+                <input id="salary-min" type="number" class="apple-input" value="32000" min="5000" step="1000" required oninput="updateLivePreview()">
+              </div>
+              <div>
+                <label class="field-label" for="salary-max">Stawka do (PLN / mc) *</label>
+                <input id="salary-max" type="number" class="apple-input" value="46000" min="5000" step="1000" required oninput="updateLivePreview()">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div>
+                <label class="field-label">Forma umowy</label>
+                <div class="pill-selector-grid" id="contract-pills">
+                  <button type="button" class="select-pill active" onclick="selectSinglePill('contract-pills', this); updateLivePreview()">B2B (netto)</button>
+                  <button type="button" class="select-pill" onclick="selectSinglePill('contract-pills', this); updateLivePreview()">UoP (brutto)</button>
+                  <button type="button" class="select-pill" onclick="selectSinglePill('contract-pills', this); updateLivePreview()">Elastycznie</button>
+                </div>
+              </div>
+              <div>
+                <label class="field-label">Język pracy zespołu</label>
+                <div class="pill-selector-grid" id="lang-pills">
+                  <button type="button" class="select-pill active" onclick="selectSinglePill('lang-pills', this)">Polski + Angielski</button>
+                  <button type="button" class="select-pill" onclick="selectSinglePill('lang-pills', this)">Wyłącznie Angielski</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-row" style="margin-bottom: 0;">
+              <div>
+                <label class="field-label">Tryb pracy</label>
+                <div class="pill-selector-grid" id="mode-pills">
+                  <button type="button" class="select-pill active" onclick="selectSinglePill('mode-pills', this); updateLivePreview()">100% Zdalnie</button>
+                  <button type="button" class="select-pill" onclick="selectSinglePill('mode-pills', this); updateLivePreview()">Hybrydowo</button>
+                  <button type="button" class="select-pill" onclick="selectSinglePill('mode-pills', this); updateLivePreview()">Stacjonarnie</button>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="location-city">Miasto / Strefa czasowa</label>
+                <input id="location-city" type="text" class="apple-input" value="Warszawa / Polska (CET)" oninput="updateLivePreview()">
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOCK 3: STACK I KONTEKST PRODUKCYJNY -->
+          <div class="form-block">
+            <span class="block-eyebrow">Krok 03 · Wymagania techniczne</span>
+            <h2 class="block-title">Stack produkcyjny i skala systemu</h2>
+
+            <div class="field-group">
+              <label class="field-label">Kluczowe technologie (kliknij, aby dodać do profilu)</label>
+              <div class="pill-selector-grid" id="stack-chips">
+                <button type="button" class="select-pill active" onclick="toggleStackChip(this)">vLLM</button>
+                <button type="button" class="select-pill active" onclick="toggleStackChip(this)">Triton</button>
+                <button type="button" class="select-pill" onclick="toggleStackChip(this)">CUDA / C++</button>
+                <button type="button" class="select-pill active" onclick="toggleStackChip(this)">pgvector / HNSW</button>
+                <button type="button" class="select-pill" onclick="toggleStackChip(this)">PyTorch FSDP</button>
+                <button type="button" class="select-pill" onclick="toggleStackChip(this)">Kubernetes</button>
+                <button type="button" class="select-pill" onclick="toggleStackChip(this)">Slurm</button>
+                <button type="button" class="select-pill" onclick="toggleStackChip(this)">TensorRT-LLM</button>
+                <button type="button" class="select-pill" onclick="toggleStackChip(this)">Hybrid RAG / BM25</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="custom-stack">Dodatkowy stack lub narzędzia (opcjonalnie)</label>
+              <input id="custom-stack" type="text" class="apple-input" placeholder="np. Ray Serve, Redis, Cohere Rerank, Rust" oninput="updateLivePreview()">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="prod-scale">Skala systemu i infrastruktura *</label>
+              <input id="prod-scale" type="text" class="apple-input" placeholder="np. 8x H100, 150 tys. zapytań dziennie, budżet inferencji 35k zł/mc, SLA p95 < 600ms" required>
+            </div>
+
+            <div class="field-group" style="margin-bottom: 0;">
+              <label class="field-label" for="team-challenge">Główne wyzwanie inżynierskie na najbliższe 6 miesięcy *</label>
+              <textarea id="team-challenge" class="apple-textarea" placeholder="Opisz w 2–3 zdaniach realny problem, który ta osoba ma rozwiązać (np. redukcja halucynacji w wyszukiwaniu umów prawnych, zejście z kosztów API OpenAI na własny klaster)." required></textarea>
+            </div>
+          </div>
+
+          <!-- BLOCK 4: ARCHITECTURAL TRADE-OFF DEFENSE -->
+          <div class="form-block">
+            <span class="block-eyebrow">Krok 04 · Filtr Anty-AI (Trade-Off Defense)</span>
+            <h2 class="block-title">Pytanie weryfikacyjne dla kandydata</h2>
+
+            <div class="field-group" style="margin-bottom: 0;">
+              <label class="field-label" for="tradeoff-question">Obowiązkowe pytanie sytuacyjne (kandydat ma limit 1500 znaków) *</label>
+              <textarea id="tradeoff-question" class="apple-textarea" required oninput="updateLivePreview()">Opisz najtrudniejszy kompromis architektoniczny (latencja vs koszt tokenów, fine-tuning vs RAG, chunking vs context window, failover API), przed jakim stanąłeś na produkcji. Jaki był objaw awarii i jakie dwie alternatywy odrzuciłeś?</textarea>
+              <p class="field-hint">
+                💡 Pytanie automatycznie dopasowuje się do kategorii roli (<strong>Build / Apply / Lead</strong>). Możesz je zmodyfikować pod specyfikę swojego zespołu — wymusza ono podanie konkretnych metryk, co daje 86,7% skuteczności demaskowania odpowiedzi z ChatGPT.
+              </p>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn-large">Opublikuj ofertę i uruchom weryfikację →</button>
+          <p style="text-align: center; font-size: 12.5px; color: var(--sk-text-tertiary); margin-top: 12px;">
+            Publikacja w 2 godziny · Gwarancja 100% zwrotu, jeśli żaden z min. 3 zaproszonych kandydatów nie przejdzie 1. rozmowy
+          </p>
+
+        </form>
+
+        <!-- RIGHT COLUMN: LIVE PREVIEW & PACKAGE SUMMARY -->
+        <aside class="sticky-sidebar">
+          
+          <!-- Live Candidate View Preview -->
+          <div class="preview-card">
+            <div class="preview-top-studio">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <span id="prev-cat-label" style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--sk-text-secondary); text-transform: uppercase;">PODGLĄD KARTY · BUILD AI</span>
+                <span style="background: rgba(0, 128, 9, 0.1); color: var(--sk-emerald); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 980px;">Wymagana obrona 1500 zn.</span>
+              </div>
+              <div id="prev-question-text" style="font-size: 14.5px; color: var(--sk-body-text); line-height: 1.5; font-weight: 500;">
+                „Opisz najtrudniejszy kompromis architektoniczny (latencja vs koszt tokenów, fine-tuning vs RAG, chunking vs context window, failover API), przed jakim stanąłeś na produkcji. Jaki był objaw awarii i jakie dwie alternatywy odrzuciłeś?”
+              </div>
+            </div>
+            <div class="preview-bottom-light">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+                <div>
+                  <div id="prev-role-title" style="font-weight: 600; font-size: 16px; color: var(--sk-body-text);">Senior AI Inference Engineer</div>
+                  <div id="prev-company-meta" style="font-size: 13px; color: var(--sk-text-secondary); margin-top: 2px;">Twoja Firma · Senior (5–8 lat) · 100% Zdalnie</div>
+                  <div id="prev-stack-list" style="font-size: 12.5px; color: var(--sk-text-secondary); margin-top: 8px; font-family: var(--font-mono);">vLLM · Triton · pgvector / HNSW</div>
+                </div>
+                <div style="text-align: right; flex-shrink: 0;">
+                  <div id="prev-salary" style="font-weight: 700; color: var(--sk-body-text); font-size: 15px;">32 000 – 46 000 zł</div>
+                  <div id="prev-contract" style="font-size: 12px; color: var(--sk-text-secondary);">B2B (netto)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Package Summary -->
+          <div class="summary-card">
+            <span style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--sk-emerald); text-transform: uppercase;">PAKIET „ZWERYFIKOWANY INŻYNIER AI”</span>
+            <div style="font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--sk-body-text); margin: 8px 0 12px; letter-spacing: -0.02em;">
+              1 800 PLN netto <span style="font-size: 14px; font-weight: 400; color: var(--sk-text-secondary);">/ 30 dni</span>
+            </div>
+            <ul style="list-style: none; font-size: 14px; color: var(--sk-text-secondary); line-height: 1.85; border-top: 1px solid var(--sk-divider); padding-top: 14px;">
+              <li>✓ Zanonimizowana karta selekcji w <strong>75 sekund</strong></li>
+              <li>✓ Brak spamu z ChatGPT (<strong>86,7%</strong> skuteczności filtra)</li>
+              <li>✓ Bezpośredni kontakt 1:1 bez prowizji Success Fee</li>
+              <li>✓ <strong>100% gwarancji zwrotu</strong> przy nieudanej 1. rozmowie</li>
+            </ul>
+          </div>
+
+        </aside>
+
+      </div>
+
+      <!-- Confirmation View (shown after submit) -->
+      <div id="success-panel" class="success-panel">
+        <div class="success-check">✓</div>
+        <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 12px;">
+          Oferta przyjęta do publikacji.
+        </h2>
+        <p id="success-summary" style="font-size: 17px; color: var(--sk-text-secondary); max-width: 600px; margin: 0 auto 28px; line-height: 1.55;"></p>
+        <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+          <a href="index.html" class="btn-apple-blue" style="padding: 12px 26px; font-size: 15px;">Wróć na stronę główną</a>
+          <button type="button" class="nav-link-subtle" style="padding: 12px 22px; font-size: 14px; border: none; cursor: pointer;" onclick="resetFormView()">Edytuj parametry oferty</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="apple-footer">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+      <div>
+        <strong>DoRoboty.ai</strong> · Platforma rekrutacji inżynierów AI oparta na weryfikacji produkcyjnej (Architectural Trade-Off Defense).
+      </div>
+      <div>
+        <a href="index.html" style="color: var(--sk-link-blue); text-decoration: none;">Strona główna</a> · <a href="mailto:kontakt@doroboty.ai?subject=Zgloszenie%20problemu%20DoRoboty.ai" style="color: var(--sk-link-blue); text-decoration: none;">Zgłoś problem (kontakt@doroboty.ai)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Floating localnav scroll morph
+    const localnavWrap = document.getElementById('localnav-wrapper');
+    window.addEventListener('scroll', () => {
+      localnavWrap.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // Trade-Off Defense question templates per AI category
+    const questionTemplates = {
+      Build: 'Opisz najtrudniejszy kompromis architektoniczny (latencja vs koszt tokenów, fine-tuning vs RAG, chunking vs context window, failover API), przed jakim stanąłeś na produkcji. Jaki był objaw awarii i jakie dwie alternatywy odrzuciłeś?',
+      Apply: 'Opisz realny przypadek wdrożenia automatyzacji lub produktu AI, w którym jakość danych wejściowych albo opór użytkowników psuł wynik. Jak połączyłeś automatyzację z kontrolą człowieka i jakie dwie alternatywy odrzuciłeś?',
+      Lead: 'Opisz najtrudniejszy kompromis budżetowy lub architektoniczny w zespole AI (alokacja mocy GPU, spłata długu technicznego modelu, build vs buy). Jakie twarde metryki zdecydowały o wyborze i co świadomie odrzuciłeś?'
+    };
+
+    let activeCategory = 'Build';
+
+    function selectCategory(cat, btn) {
+      activeCategory = cat;
+      selectSinglePill('category-pills', btn);
+      const qBox = document.getElementById('tradeoff-question');
+      if (qBox && questionTemplates[cat]) {
+        qBox.value = questionTemplates[cat];
+      }
+      updateLivePreview();
+    }
+
+    function selectSinglePill(groupId, btn) {
+      const group = document.getElementById(groupId);
+      if (!group) return;
+      group.querySelectorAll('.select-pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function toggleStackChip(btn) {
+      btn.classList.toggle('active');
+      updateLivePreview();
+    }
+
+    function getActivePillText(groupId) {
+      const active = document.querySelector('#' + groupId + ' .select-pill.active');
+      return active ? active.textContent.trim() : '';
+    }
+
+    function formatPLN(num) {
+      return Number(num || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    function updateLivePreview() {
+      const company = document.getElementById('company-name').value.trim() || 'Twoja Firma';
+      const title = document.getElementById('role-title').value.trim() || 'Senior AI Inference Engineer';
+      const seniority = getActivePillText('seniority-pills') || 'Senior';
+      const mode = getActivePillText('mode-pills') || '100% Zdalnie';
+      const contract = getActivePillText('contract-pills') || 'B2B (netto)';
+      const salMin = document.getElementById('salary-min').value;
+      const salMax = document.getElementById('salary-max').value;
+      const question = document.getElementById('tradeoff-question').value.trim();
+
+      const activeChips = [...document.querySelectorAll('#stack-chips .select-pill.active')].map(el => el.textContent.trim());
+      const customStack = document.getElementById('custom-stack').value.trim();
+      if (customStack) activeChips.push(customStack);
+
+      document.getElementById('prev-cat-label').textContent = 'PODGLĄD KARTY · ' + activeCategory.toUpperCase() + ' AI';
+      document.getElementById('prev-question-text').textContent = '„' + question + '”';
+      document.getElementById('prev-role-title').textContent = title;
+      document.getElementById('prev-company-meta').textContent = `${company} · ${seniority} · ${mode}`;
+      document.getElementById('prev-stack-list').textContent = activeChips.length ? activeChips.join(' · ') : 'Wskaż technologie po lewej stronie';
+      document.getElementById('prev-salary').textContent = `${formatPLN(salMin)} – ${formatPLN(salMax)} zł`;
+      document.getElementById('prev-contract').textContent = contract;
+    }
+
+    function appendStrongText(parent, text) {
+      const strong = document.createElement('strong');
+      strong.textContent = text;
+      parent.appendChild(strong);
+    }
+
+    function handleOfferSubmit(e) {
+      e.preventDefault();
+      const company = document.getElementById('company-name').value.trim();
+      const title = document.getElementById('role-title').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+
+      document.getElementById('workspace-grid').style.display = 'none';
+      const panel = document.getElementById('success-panel');
+      const summaryEl = document.getElementById('success-summary');
+      summaryEl.textContent = '';
+      summaryEl.appendChild(document.createTextNode('Ogłoszenie '));
+      appendStrongText(summaryEl, title);
+      summaryEl.appendChild(document.createTextNode(' dla firmy '));
+      appendStrongText(summaryEl, company);
+      summaryEl.appendChild(document.createTextNode(' zostało zapisane z modułem weryfikacji '));
+      appendStrongText(summaryEl, activeCategory + ' AI');
+      summaryEl.appendChild(document.createTextNode('. Potwierdzenie oraz link do panelu oceny 60s wyślemy na adres '));
+      appendStrongText(summaryEl, email);
+      summaryEl.appendChild(document.createTextNode(' w ciągu 2 godzin.'));
+
+      panel.classList.add('visible');
+      window.scrollTo({ top: 180, behavior: 'smooth' });
+    }
+
+    function resetFormView() {
+      document.getElementById('success-panel').classList.remove('visible');
+      document.getElementById('workspace-grid').style.display = 'grid';
+    }
+
+    updateLivePreview();
+  </script>
+
+</body>
+</html>

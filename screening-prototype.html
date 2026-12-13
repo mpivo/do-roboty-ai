@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prototyp Selekcji 60s · DoRoboty.ai</title>
+  <style>
+:root {
+  --sk-fill: rgb(255, 255, 255);
+  --sk-fill-secondary: rgb(250, 250, 252);
+  --sk-fill-tertiary: rgb(245, 245, 247);
+  --sk-body-text: rgb(29, 29, 31);
+  --sk-text-secondary: rgb(110, 110, 115);
+  --sk-text-tertiary: rgb(110, 110, 115);
+  --sk-button-bg: rgb(0, 113, 227);
+  --sk-button-hover: #0076df;
+  --sk-link-blue: rgb(0, 102, 204);
+  --sk-emerald: rgb(0, 128, 9);
+  --sk-red: rgb(215, 0, 21);
+  --sk-glass: rgba(232, 232, 237, 0.72);
+  --sk-divider: #d2d2d7;
+  --sk-tile-shadow: 8px 8px 16px 0 rgba(0, 0, 0, 0.08);
+  --ai-glow: linear-gradient(135deg, #0894FF 0%, #C959DD 45%, #FF2E54 80%, #FF9004 100%);
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", "Geist Mono", "JetBrains Mono", monospace;
+  --ease-apple: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--sk-button-bg); outline-offset: 2px; }
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  background: var(--sk-body-text);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  border-radius: 980px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  z-index: 2000;
+  transition: top 0.15s ease;
+}
+.skip-link:focus { top: 14px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+body {
+  background: var(--sk-fill-tertiary);
+  color: var(--sk-body-text);
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.4705882353;
+  letter-spacing: -0.022em;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Floating Frosted Localnav */
+.localnav-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  padding-top: 12px;
+  pointer-events: none;
+}
+.localnav-pill {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 1024px;
+  height: 52px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--sk-body-text);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ai-glow);
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-link-subtle {
+  font-size: 13px;
+  color: var(--sk-body-text);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 980px;
+  background: rgba(0, 0, 0, 0.05);
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.nav-link-subtle:hover { background: rgba(0, 0, 0, 0.1); }
+.btn-apple-blue {
+  background: var(--sk-button-bg);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 16px;
+  border-radius: 980px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s var(--ease-spring);
+}
+.btn-apple-blue:hover { background: var(--sk-button-hover); transform: scale(1.02); }
+
+/* Header Bar */
+.proto-header {
+  padding: 96px 0 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.proto-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sk-text-secondary);
+  margin-bottom: 6px;
+  display: block;
+}
+.proto-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--sk-body-text);
+}
+
+/* Status & Timer Strip */
+.status-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.timer-pill {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 980px;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sk-body-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+.timer-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sk-emerald);
+}
+
+/* Main Screening Workspace */
+.screening-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 28px;
+  align-items: start;
+  padding-bottom: 80px;
+}
+@media (max-width: 860px) {
+  .screening-grid { grid-template-columns: 1fr; }
+}
+
+/* Left Queue List */
+.queue-panel {
+  background: #FFFFFF;
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: var(--sk-tile-shadow);
+}
+.queue-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sk-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 14px;
+  display: block;
+}
+.queue-item {
+  width: 100%;
+  background: var(--sk-fill-secondary);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.25s var(--ease-apple);
+}
+.queue-item:last-child { margin-bottom: 0; }
+.queue-item:hover {
+  background: #FFFFFF;
+  transform: scale(1.015);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+.queue-item.active {
+  background: var(--sk-body-text);
+  color: #FFFFFF;
+  border-color: var(--sk-body-text);
+}
+.queue-item-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+}
+.queue-item-sub {
+  font-size: 12px;
+  color: var(--sk-text-secondary);
+  margin-top: 2px;
+}
+.queue-item.active .queue-item-sub {
+  color: rgba(255, 255, 255, 0.7);
+}
+.status-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 980px;
+  flex-shrink: 0;
+}
+.badge-pending { background: rgba(0, 0, 0, 0.06); color: var(--sk-text-secondary); }
+.queue-item.active .badge-pending { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+.badge-invited { background: rgba(0, 128, 9, 0.12); color: var(--sk-emerald); }
+.queue-item.active .badge-invited { background: #30D158; color: #000000; }
+.badge-rejected { background: rgba(215, 0, 21, 0.1); color: var(--sk-red); }
+.queue-item.active .badge-rejected { background: #FF453A; color: #FFFFFF; }
+
+/* Right 60-Second Screening Card */
+.screening-card {
+  background: #FFFFFF;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--sk-tile-shadow);
+  transition: transform 0.45s var(--ease-apple), box-shadow 0.45s var(--ease-apple);
+}
+.screening-card-top {
+  background: linear-gradient(180deg, #FAFAFC 0%, #F0F0F5 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 28px 34px;
+}
+.screening-prompt-box {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-size: 13.5px;
+  color: var(--sk-text-secondary);
+  margin-top: 14px;
+}
+.screening-card-body {
+  padding: 32px 34px;
+}
+.defense-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sk-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+  display: block;
+}
+.defense-quote {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.48;
+  font-weight: 500;
+  color: var(--sk-body-text);
+  margin-bottom: 24px;
+}
+.signal-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.signal-pill {
+  background: var(--sk-fill-tertiary);
+  color: var(--sk-body-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 980px;
+  font-family: var(--font-mono);
+}
+
+/* Action Bar */
+.action-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 24px;
+  border-top: 1px solid var(--sk-divider);
+}
+.btn-invite {
+  background: var(--sk-button-bg);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 13px 26px;
+  border-radius: 980px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s var(--ease-spring);
+}
+.btn-invite:hover { background: var(--sk-button-hover); transform: scale(1.02); }
+.btn-reject {
+  background: var(--sk-fill-tertiary);
+  color: var(--sk-body-text);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 13px 22px;
+  border-radius: 980px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-reject:hover {
+  background: rgba(215, 0, 21, 0.08);
+  color: var(--sk-red);
+  border-color: rgba(215, 0, 21, 0.2);
+}
+
+/* Unlocked Candidate Identity Panel */
+.unlocked-panel {
+  margin-top: 22px;
+  background: rgba(0, 128, 9, 0.06);
+  border: 1px solid rgba(0, 128, 9, 0.2);
+  border-radius: 20px;
+  padding: 20px 24px;
+  display: none;
+}
+.unlocked-panel.visible {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Final Result Summary View */
+.summary-screen {
+  display: none;
+  background: #FFFFFF;
+  border-radius: 28px;
+  padding: 40px;
+  box-shadow: var(--sk-tile-shadow);
+  margin-bottom: 80px;
+}
+.summary-screen.visible { display: block; }
+.summary-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 28px 0;
+}
+@media (max-width: 720px) {
+  .summary-kpis { grid-template-columns: 1fr; }
+}
+.kpi-box {
+  background: var(--sk-fill-tertiary);
+  border-radius: 20px;
+  padding: 22px;
+}
+.kpi-val {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--sk-body-text);
+  letter-spacing: -0.02em;
+}
+.kpi-lbl {
+  font-size: 13px;
+  color: var(--sk-text-secondary);
+  margin-top: 4px;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--sk-divider);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.summary-row:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Przejdź do treści</a>
+
+  <!-- Floating Localnav -->
+  <div class="localnav-wrapper">
+    <nav class="localnav-pill">
+      <a href="index.html" class="brand-name">
+        <span class="brand-dot"></span>
+        DoRoboty.ai
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="nav-link-subtle">← Strona główna</a>
+        <a href="publish.html" class="nav-link-subtle">Opublikuj ofertę</a>
+        <button type="button" class="btn-apple-blue" onclick="showSummaryScreen()">Podsumowanie selekcji</button>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main-content" class="container">
+    
+    <!-- Header -->
+    <header class="proto-header">
+      <div>
+        <span class="proto-eyebrow">Prototyp opp-1 / idea-2 · 60-Second Screening Card</span>
+        <h1 class="proto-title">Selekcja: Senior AI Inference Engineer</h1>
+      </div>
+      <div class="status-strip">
+        <div class="timer-pill">
+          <span class="timer-dot"></span>
+          <span>Czas oceny karty: <span id="card-timer">00:00</span> / 01:00</span>
+        </div>
+        <div class="timer-pill">
+          <span>Oceniono: <strong id="reviewed-count">0</strong> / 4</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Interactive Workspace -->
+    <div id="screening-workspace" class="screening-grid">
+      
+      <!-- Left: Anonymized Candidate Queue -->
+      <aside class="queue-panel">
+        <span class="queue-label">Kolejka zgłoszeń (zanonimizowane)</span>
+        <div id="queue-list"></div>
+      </aside>
+
+      <!-- Right: 60-Second Screening Card -->
+      <section class="screening-card" aria-label="Karta oceny kandydata">
+        <div class="screening-card-top">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <span id="cand-anon-id" style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--sk-text-secondary);">KANDYDAT #01 · ZANONIMIZOWANY</span>
+            <span id="cand-status-pill" class="status-badge badge-pending">Do oceny</span>
+          </div>
+          <div class="screening-prompt-box">
+            <strong>Pytanie rekrutacyjne:</strong> „Opisz najtrudniejszy kompromis architektoniczny (latencja vs koszt tokenów, fine-tuning vs RAG, failover API), przed jakim stanąłeś na produkcji. Jaki był objaw awarii i jakie dwie alternatywy odrzuciłeś?”
+          </div>
+        </div>
+
+        <div class="screening-card-body">
+          <span class="defense-label">Obrona kompromisu architektonicznego (bez CV i bez Match Score)</span>
+          <p id="cand-defense-text" class="defense-quote"></p>
+
+          <div id="cand-signals" class="signal-pills"></div>
+
+          <!-- Action Buttons -->
+          <div class="action-bar">
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <button type="button" id="btn-invite" class="btn-invite" onclick="decideCandidate('invited')">
+                Zaproś na 1. rozmowę (Odblokuj profil)
+              </button>
+              <button type="button" id="btn-reject" class="btn-reject" onclick="decideCandidate('rejected')">
+                Odrzuć (brak konkretów / ogólnik LLM)
+              </button>
+            </div>
+            <span style="font-size: 12.5px; color: var(--sk-text-tertiary);">
+              Sugerowany czas decyzji: &lt; 60 sek.
+            </span>
+          </div>
+
+          <!-- Unlocked Identity Panel (Visible after Invite) -->
+          <div id="unlocked-panel" class="unlocked-panel">
+            <div>
+              <div style="font-size: 11.5px; font-family: var(--font-mono); font-weight: 700; color: var(--sk-emerald); margin-bottom: 4px;">
+                ✓ PROFIL ODBLOKOWANY · GOTOWY DO 1. ROZMOWY
+              </div>
+              <div id="unlocked-name" style="font-weight: 600; font-size: 17px; color: var(--sk-body-text);"></div>
+              <div id="unlocked-details" style="font-size: 13.5px; color: var(--sk-text-secondary); margin-top: 2px;"></div>
+            </div>
+            <a id="unlocked-calendar-link" href="#summary" onclick="event.preventDefault(); showSummaryScreen();" class="btn-apple-blue" style="padding: 10px 18px;">
+              Przejdź do podsumowania →
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Final Result Screen -->
+    <section id="summary-screen" class="summary-screen">
+      <span class="proto-eyebrow" style="color: var(--sk-emerald);">✓ Wynik Selekcji · Pakiet Gwarantowany</span>
+      <h2 style="font-family: var(--font-display); font-size: 32px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px;">
+        Zespół ma komplet kandydatów na 1. rozmowę
+      </h2>
+      <p style="color: var(--sk-text-secondary); font-size: 16px;">
+        Przejrzałeś zgłoszenia w oparciu o realne decyzje produkcyjne, odblokowując dane kontaktowe tylko dla sprawdzonych osób.
+      </p>
+
+      <div class="summary-kpis">
+        <div class="kpi-box">
+          <div id="sum-invited-count" class="kpi-val" style="color: var(--sk-emerald);">0</div>
+          <div class="kpi-lbl">Zaproszonych na 1. rozmowę</div>
+        </div>
+        <div class="kpi-box">
+          <div id="sum-rejected-count" class="kpi-val">0</div>
+          <div class="kpi-lbl">Odrzuconych przed rozmową</div>
+        </div>
+        <div class="kpi-box">
+          <div id="sum-total-time" class="kpi-val" style="color: var(--sk-button-bg);">0s</div>
+          <div class="kpi-lbl">Łączny czas selekcji (vs ~60 min z CV)</div>
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid var(--sk-divider); padding-top: 16px;" id="summary-list"></div>
+
+      <div style="display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap;">
+        <button type="button" class="btn-apple-blue" style="padding: 12px 24px; font-size: 15px;" onclick="backToQueue()">
+          Wróć do kolejki kandydatów
+        </button>
+        <button type="button" class="nav-link-subtle" style="padding: 12px 22px; font-size: 14px; border: none; cursor: pointer;" onclick="resetPrototype()">
+          Zacznij ocenę od nowa
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const candidates = [
+      {
+        id: 'KANDYDAT #01',
+        roleTag: 'Inference / vLLM',
+        defense: '„Nasz endpoint FastAPI nad modelem 70B dławił się przy 18 równoległych zapytaniach — p99 latency skakało do 4.2s przez brak ciągłego batchingu. Zrezygnowaliśmy z dodawania kolejnych replik na zwykłym PyTorch (za drogi VRAM) i z własnego kolejkowania w Redisie. Przenieśliśmy inferencję na Triton + vLLM z PagedAttention i kwantyzacją AWQ 4-bit: p99 spadło do 410ms przy zachowaniu tej samej liczby GPU.”',
+        signals: ['Objaw: p99 4.2s przy 18 req', 'Odrzucono: repliki PyTorch + Redis queue', 'Wynik: 410ms na Triton + vLLM'],
+        realName: 'Tomasz B. · Lead AI Inference Architect (9 lat exp)',
+        realDetails: 'GitHub: github.com/tb-inference (kernele Triton) · Stawka: 48 000 zł B2B · Wolny termin: Jutro 10:00'
+      },
+      {
+        id: 'KANDYDAT #02',
+        roleTag: 'Ogólne hasła AI',
+        defense: '„W nowoczesnych projektach AI najważniejsze jest odpowiednie zbalansowanie wydajności, skalowalności oraz kosztów operacyjnych. Zawsze stosuję najlepsze praktyki prompt engineeringu, nowoczesne narzędzia LangChain oraz chmurowe bazy wektorowe, aby zapewnić użytkownikom najwyższą jakość odpowiedzi i niezawodność systemu produkcyjnego.”',
+        signals: ['Brak objawu awarii', 'Brak metryk przed/po', 'Brak odrzuconych alternatyw (wzorzec LLM)'],
+        realName: 'Kandydat po kursie prompt engineeringu (ukryte przed odrzuceniem)',
+        realDetails: 'Match Score w starym systemie: 89% (słowa kluczowe) · Brak wdrożeń produkcyjnych'
+      },
+      {
+        id: 'KANDYDAT #03',
+        roleTag: 'Hybrid RAG / pgvector',
+        defense: '„Czysty RAG na Pinecone mylił numery ID umów prawnych (42% błędnych trafień) i kosztował 12 000 $/mc przy 20 mln chunków. Odrzuciliśmy budowę własnego klastra Milvus (zbyt duży narzut ops) oraz zwiększanie okna kontekstowego GPT-4o (koszt x4). Wdrożyliśmy hybrydę PostgreSQL pgvector (HNSW) + BM25 i lekki reranker na CPU — koszty spadły o 64%, a p95 ustabilizowało się na 620ms.”',
+        signals: ['Objaw: 42% błędów na ID umów', 'Odrzucono: Milvus + duże okno GPT-4o', 'Wynik: -64% kosztów, p95 620ms'],
+        realName: 'Michał K. · Senior AI Systems Engineer (8 lat exp)',
+        realDetails: 'GitHub: github.com/mk-pgvector · Stawka: 38 000 zł B2B · Wolny termin: Czwartek 14:00'
+      },
+      {
+        id: 'KANDYDAT #04',
+        roleTag: 'Multi-GPU / Slurm',
+        defense: '„Podczas treningu FSDP na 64x H100 utylizacja GPU spadała do 52% przez blokady komunikacji AllReduce. Odrzuciliśmy zmniejszenie batch size (psuło zbieżność) oraz przejście na asymetryczny pipeline parallelism. Przebudowaliśmy topologię NCCL pod InfiniBand i włączyliśmy gradient checkpointing z nakładkowaniem komunikacji — utylizacja wzrosła do 91%.”',
+        signals: ['Objaw: 52% utylizacji GPU (AllReduce)', 'Odrzucono: mniejszy batch / pipeline', 'Wynik: 91% utylizacji na 64x H100'],
+        realName: 'Krzysztof W. · MLOps & Cluster Architect (10 lat exp)',
+        realDetails: 'GitHub: github.com/kw-slurm-nccl · Stawka: 44 000 zł B2B · Wolny termin: Piątek 11:30'
+      }
+    ];
+
+    let statuses = ['pending', 'pending', 'pending', 'pending'];
+    let activeIdx = 0;
+    let totalElapsedSec = 0;
+    let cardElapsedSec = 0;
+
+    setInterval(() => {
+      cardElapsedSec++;
+      totalElapsedSec++;
+      const m = String(Math.floor(cardElapsedSec / 60)).padStart(2, '0');
+      const s = String(cardElapsedSec % 60).padStart(2, '0');
+      const timerEl = document.getElementById('card-timer');
+      if (timerEl) timerEl.textContent = `${m}:${s}`;
+    }, 1000);
+
+    function renderQueue() {
+      const listEl = document.getElementById('queue-list');
+      listEl.innerHTML = '';
+      candidates.forEach((c, idx) => {
+        const st = statuses[idx];
+        const badgeText = st === 'invited' ? 'Zaproszony' : (st === 'rejected' ? 'Odrzucony' : 'Do oceny');
+        const badgeCls = st === 'invited' ? 'badge-invited' : (st === 'rejected' ? 'badge-rejected' : 'badge-pending');
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'queue-item' + (idx === activeIdx ? ' active' : '');
+        btn.onclick = () => selectCandidate(idx);
+        btn.innerHTML = `
+          <div>
+            <div class="queue-item-title">${c.id}</div>
+            <div class="queue-item-sub">${c.roleTag}</div>
+          </div>
+          <span class="status-badge ${badgeCls}">${badgeText}</span>
+        `;
+        listEl.appendChild(btn);
+      });
+
+      const reviewed = statuses.filter(s => s !== 'pending').length;
+      document.getElementById('reviewed-count').textContent = reviewed;
+    }
+
+    function renderActiveCard() {
+      const c = candidates[activeIdx];
+      const st = statuses[activeIdx];
+
+      document.getElementById('cand-anon-id').textContent = `${c.id} · ZANONIMIZOWANY`;
+      const pill = document.getElementById('cand-status-pill');
+      pill.textContent = st === 'invited' ? 'Zaproszony na 1. rozmowę' : (st === 'rejected' ? 'Odrzucony' : 'Do oceny');
+      pill.className = 'status-badge ' + (st === 'invited' ? 'badge-invited' : (st === 'rejected' ? 'badge-rejected' : 'badge-pending'));
+
+      document.getElementById('cand-defense-text').textContent = c.defense;
+      document.getElementById('cand-signals').innerHTML = c.signals
+        .map(sig => `<span class="signal-pill">${sig}</span>`)
+        .join('');
+
+      const unlocked = document.getElementById('unlocked-panel');
+      if (st === 'invited') {
+        document.getElementById('unlocked-name').textContent = c.realName;
+        document.getElementById('unlocked-details').textContent = c.realDetails;
+        unlocked.classList.add('visible');
+      } else {
+        unlocked.classList.remove('visible');
+      }
+    }
+
+    function selectCandidate(idx) {
+      activeIdx = idx;
+      cardElapsedSec = 0;
+      document.getElementById('card-timer').textContent = '00:00';
+      renderQueue();
+      renderActiveCard();
+    }
+
+    function decideCandidate(decision) {
+      statuses[activeIdx] = decision;
+      renderQueue();
+      renderActiveCard();
+
+      // Auto-advance if rejected and next pending exists; if invited, stay briefly so user sees unlocked profile
+      const nextPending = statuses.findIndex((s, i) => s === 'pending' && i !== activeIdx);
+      if (decision === 'rejected' && nextPending !== -1) {
+        setTimeout(() => selectCandidate(nextPending), 260);
+      } else if (statuses.every(s => s !== 'pending') && decision === 'rejected') {
+        setTimeout(showSummaryScreen, 300);
+      }
+    }
+
+    function showSummaryScreen() {
+      document.getElementById('screening-workspace').style.display = 'none';
+      const sumScreen = document.getElementById('summary-screen');
+      sumScreen.classList.add('visible');
+
+      const invitedCount = statuses.filter(s => s === 'invited').length;
+      const rejectedCount = statuses.filter(s => s === 'rejected').length;
+
+      document.getElementById('sum-invited-count').textContent = invitedCount;
+      document.getElementById('sum-rejected-count').textContent = rejectedCount;
+      document.getElementById('sum-total-time').textContent = `${totalElapsedSec}s`;
+
+      const listEl = document.getElementById('summary-list');
+      listEl.innerHTML = candidates.map((c, i) => {
+        const st = statuses[i];
+        const badgeCls = st === 'invited' ? 'badge-invited' : (st === 'rejected' ? 'badge-rejected' : 'badge-pending');
+        const label = st === 'invited' ? 'Zaproszony · Profil odblokowany' : (st === 'rejected' ? 'Odrzucony' : 'Nieoceniony');
+        const title = st === 'invited' ? c.realName : `${c.id} (${c.roleTag})`;
+        const sub = st === 'invited' ? c.realDetails : 'Decyzja podjęta na podstawie samej obrony architektonicznej.';
+        return `
+          <div class="summary-row">
+            <div>
+              <div style="font-weight: 600; color: var(--sk-body-text);">${title}</div>
+              <div style="font-size: 13px; color: var(--sk-text-secondary);">${sub}</div>
+            </div>
+            <span class="status-badge ${badgeCls}">${label}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function backToQueue() {
+      document.getElementById('summary-screen').classList.remove('visible');
+      document.getElementById('screening-workspace').style.display = 'grid';
+    }
+
+    function resetPrototype() {
+      statuses = ['pending', 'pending', 'pending', 'pending'];
+      totalElapsedSec = 0;
+      backToQueue();
+      selectCandidate(0);
+    }
+
+    renderQueue();
+    renderActiveCard();
+  </script>
+
+</body>
+</html>
