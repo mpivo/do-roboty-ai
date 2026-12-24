@@ -424,6 +424,10 @@ footer.apple-footer {
   font-size: 12.5px;
 }
   </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://eu.i.posthog.com; connect-src 'self' https://eu.i.posthog.com https://eu-assets.i.posthog.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Bezpieczna analityka PostHog EU Cloud (projekt 398407) -->
+  <script src="assets/posthog-safe.js" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Przejdź do treści</a>
@@ -463,7 +467,7 @@ footer.apple-footer {
       <div id="workspace-grid" class="publish-grid">
         
         <!-- LEFT COLUMN: STRUCTURED FORM -->
-        <form id="offer-form" class="form-card" onsubmit="handleOfferSubmit(event)">
+        <form id="offer-form" class="form-card ph-no-capture" data-ph-no-capture="true" onsubmit="handleOfferSubmit(event)">
           
           <!-- BLOCK 1: ROLA I FIRMA -->
           <div class="form-block">
@@ -473,11 +477,11 @@ footer.apple-footer {
             <div class="field-row">
               <div>
                 <label class="field-label" for="company-name">Nazwa firmy *</label>
-                <input id="company-name" type="text" class="apple-input" placeholder="np. DeepScale AI Sp. z o.o." required oninput="updateLivePreview()">
+                <input id="company-name" type="text" class="apple-input ph-no-capture" data-ph-no-capture="true" placeholder="np. DeepScale AI Sp. z o.o." required oninput="updateLivePreview()">
               </div>
               <div>
                 <label class="field-label" for="contact-email">E-mail Tech Leada / Rekrutera *</label>
-                <input id="contact-email" type="email" class="apple-input" placeholder="tomasz@firma.ai" required>
+                <input id="contact-email" type="email" class="apple-input ph-no-capture" data-ph-no-capture="true" placeholder="tomasz@firma.ai" required>
               </div>
             </div>
 
@@ -582,12 +586,12 @@ footer.apple-footer {
 
             <div class="field-group">
               <label class="field-label" for="prod-scale">Skala systemu i infrastruktura *</label>
-              <input id="prod-scale" type="text" class="apple-input" placeholder="np. 8x H100, 150 tys. zapytań dziennie, budżet inferencji 35k zł/mc, SLA p95 < 600ms" required>
+              <input id="prod-scale" type="text" class="apple-input ph-no-capture" data-ph-no-capture="true" placeholder="np. 8x H100, 150 tys. zapytań dziennie, budżet inferencji 35k zł/mc, SLA p95 < 600ms" required>
             </div>
 
             <div class="field-group" style="margin-bottom: 0;">
               <label class="field-label" for="team-challenge">Główne wyzwanie inżynierskie na najbliższe 6 miesięcy *</label>
-              <textarea id="team-challenge" class="apple-textarea" placeholder="Opisz w 2–3 zdaniach realny problem, który ta osoba ma rozwiązać (np. redukcja halucynacji w wyszukiwaniu umów prawnych, zejście z kosztów API OpenAI na własny klaster)." required></textarea>
+              <textarea id="team-challenge" class="apple-textarea ph-no-capture" data-ph-no-capture="true" placeholder="Opisz w 2–3 zdaniach realny problem, który ta osoba ma rozwiązać (np. redukcja halucynacji w wyszukiwaniu umów prawnych, zejście z kosztów API OpenAI na własny klaster)." required></textarea>
             </div>
           </div>
 
@@ -598,7 +602,7 @@ footer.apple-footer {
 
             <div class="field-group" style="margin-bottom: 0;">
               <label class="field-label" for="tradeoff-question">Obowiązkowe pytanie sytuacyjne (kandydat ma limit 1500 znaków) *</label>
-              <textarea id="tradeoff-question" class="apple-textarea" required oninput="updateLivePreview()">Opisz najtrudniejszy kompromis architektoniczny (latencja vs koszt tokenów, fine-tuning vs RAG, chunking vs context window, failover API), przed jakim stanąłeś na produkcji. Jaki był objaw awarii i jakie dwie alternatywy odrzuciłeś?</textarea>
+              <textarea id="tradeoff-question" class="apple-textarea ph-no-capture" data-ph-no-capture="true" required oninput="updateLivePreview()">Opisz najtrudniejszy kompromis architektoniczny (latencja vs koszt tokenów, fine-tuning vs RAG, chunking vs context window, failover API), przed jakim stanąłeś na produkcji. Jaki był objaw awarii i jakie dwie alternatywy odrzuciłeś?</textarea>
               <p class="field-hint">
                 💡 Pytanie automatycznie dopasowuje się do kategorii roli (<strong>Build / Apply / Lead</strong>). Możesz je zmodyfikować pod specyfikę swojego zespołu — wymusza ono podanie konkretnych metryk, co daje 86,7% skuteczności demaskowania odpowiedzi z ChatGPT.
               </p>
@@ -707,6 +711,7 @@ footer.apple-footer {
     function selectCategory(cat, btn) {
       activeCategory = cat;
       selectSinglePill('category-pills', btn);
+      if (window.doRobotyTrack) window.doRobotyTrack('offer_category_selected', { category: cat });
       const qBox = document.getElementById('tradeoff-question');
       if (qBox && questionTemplates[cat]) {
         qBox.value = questionTemplates[cat];
@@ -723,6 +728,7 @@ footer.apple-footer {
 
     function toggleStackChip(btn) {
       btn.classList.toggle('active');
+      if (window.doRobotyTrack) window.doRobotyTrack('offer_stack_toggled', { active: btn.classList.contains('active'), stack_tag: (btn.textContent || '').trim().slice(0, 40) });
       updateLivePreview();
     }
 
@@ -785,6 +791,17 @@ footer.apple-footer {
       summaryEl.appendChild(document.createTextNode(' w ciągu 2 godzin.'));
 
       panel.classList.add('visible');
+      if (window.doRobotyTrack) {
+        const salMin = Number(document.getElementById('salary-min').value) || 0;
+        const salMax = Number(document.getElementById('salary-max').value) || 0;
+        const stackCount = document.querySelectorAll('#stack-chips .chip-btn.active').length;
+        window.doRobotyTrack('offer_form_submitted', {
+          category: activeCategory,
+          salary_band: salMin && salMax ? salMin + '-' + salMax : 'unspecified',
+          stack_count: stackCount,
+          has_custom_stack: Boolean(document.getElementById('custom-stack').value.trim())
+        });
+      }
       window.scrollTo({ top: 180, behavior: 'smooth' });
     }
 
