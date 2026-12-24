@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="DoRoboty.ai">
+  <rect width="128" height="128" rx="28" fill="#0066CC"/>
+  <g transform="translate(0, 4)">
+    <!-- Ears -->
+    <path d="M26 42 C22 24 38 19 48 31 L42 46 Z" fill="#FF9EB1"/>
+    <path d="M31 40 C29 29 38 26 44 33 L40 43 Z" fill="#F2728F"/>
+    <path d="M102 42 C106 24 90 19 80 31 L86 46 Z" fill="#FF9EB1"/>
+    <path d="M97 40 C99 29 90 26 84 33 L88 43 Z" fill="#F2728F"/>
+    <!-- Head -->
+    <ellipse cx="64" cy="64" rx="40" ry="37" fill="#FFB3C2"/>
+    <path d="M26 70 C32 91 47 101 64 101 C81 101 96 91 102 70 C94 84 80 91 64 91 C48 91 34 84 26 70 Z" fill="#F695A9"/>
+    <!-- Eyes -->
+    <ellipse cx="46" cy="57" rx="4.6" ry="5.6" fill="#2B2B30"/>
+    <circle cx="44.4" cy="55.2" r="1.6" fill="#FFFFFF"/>
+    <ellipse cx="82" cy="57" rx="4.6" ry="5.6" fill="#2B2B30"/>
+    <circle cx="80.4" cy="55.2" r="1.6" fill="#FFFFFF"/>
+    <!-- Snout -->
+    <ellipse cx="64" cy="70" rx="16.5" ry="11.5" fill="#FFD6DF"/>
+    <ellipse cx="57.5" cy="70" rx="2.8" ry="3.8" fill="#C96B7F"/>
+    <ellipse cx="70.5" cy="70" rx="2.8" ry="3.8" fill="#C96B7F"/>
+    <!-- Smile -->
+    <path d="M56 85 Q64 91 72 85" fill="none" stroke="#C96B7F" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
