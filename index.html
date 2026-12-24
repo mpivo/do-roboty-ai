@@ -803,6 +803,10 @@ footer.apple-footer {
   font-size: 12.5px;
 }
   </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://eu.i.posthog.com; connect-src 'self' https://eu.i.posthog.com https://eu-assets.i.posthog.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Bezpieczna analityka PostHog EU Cloud (projekt 398407) -->
+  <script src="assets/posthog-safe.js" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Przejdź do treści</a>
@@ -1174,7 +1178,7 @@ footer.apple-footer {
       <!-- Light Apple Search Bar -->
       <div class="apple-search-bar reveal-on-scroll">
         <span style="font-size: 18px;">🔍</span>
-        <input type="text" id="apple-console-input" class="apple-search-input" aria-label="Wyszukaj technologię lub problem produkcyjny" placeholder="Wpisz technologię lub problem (np. vLLM, Triton, pgvector, Slurm)..." oninput="filterAppleTalent(this.value)">
+        <input type="text" id="apple-console-input" class="apple-search-input ph-no-capture" data-ph-no-capture="true" aria-label="Wyszukaj technologię lub problem produkcyjny" placeholder="Wpisz technologię lub problem (np. vLLM, Triton, pgvector, Slurm)..." oninput="filterAppleTalent(this.value)">
         <span style="font-family: var(--font-mono); font-size: 11px; color: #6E6E73; background: #F5F5F7; padding: 4px 8px; border-radius: 6px;">Cmd+K</span>
       </div>
 
@@ -1713,6 +1717,7 @@ footer.apple-footer {
     function switchViewerTab(idx, btn) {
       document.querySelectorAll('.viewer-pill-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
+      if (window.doRobotyTrack) window.doRobotyTrack('viewer_tab_switched', { tab_index: idx });
       const d = viewerData[idx];
       const bgImg = document.getElementById('viewer-bg-img');
       if (bgImg && viewerImages[idx]) {
@@ -1839,6 +1844,7 @@ footer.apple-footer {
       const inp = document.getElementById('apple-console-input');
       if (inp) inp.value = tag;
       filterAppleTalent(tag);
+      if (window.doRobotyTrack) window.doRobotyTrack('talent_chip_selected', { chip_tag: String(tag || 'all').slice(0, 40) });
     }
 
     // 7. Apple-Style FAQ Accordion Toggle
@@ -1847,6 +1853,8 @@ footer.apple-footer {
       const isOpen = item.classList.contains('open');
       item.classList.toggle('open', !isOpen);
       btn.setAttribute('aria-expanded', String(!isOpen));
+      const faqTitle = (btn.textContent || '').trim().slice(0, 60);
+      if (window.doRobotyTrack) window.doRobotyTrack('faq_toggled', { is_open: !isOpen, topic: faqTitle });
     }
   </script>
 

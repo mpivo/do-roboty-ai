@@ -447,6 +447,10 @@ body {
 }
 .summary-row:last-child { border-bottom: none; }
   </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://eu.i.posthog.com; connect-src 'self' https://eu.i.posthog.com https://eu-assets.i.posthog.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Bezpieczna analityka PostHog EU Cloud (projekt 398407) -->
+  <script src="assets/posthog-safe.js" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Przejdź do treści</a>
@@ -686,6 +690,7 @@ body {
 
     function selectCandidate(idx) {
       activeIdx = idx;
+      if (window.doRobotyTrack) window.doRobotyTrack('screening_candidate_selected', { candidate_index: idx });
       cardElapsedSec = 0;
       document.getElementById('card-timer').textContent = '00:00';
       renderQueue();
@@ -694,6 +699,7 @@ body {
 
     function decideCandidate(decision) {
       statuses[activeIdx] = decision;
+      if (window.doRobotyTrack) window.doRobotyTrack('screening_decision_made', { decision: decision, candidate_index: activeIdx, elapsed_sec: cardElapsedSec });
       renderQueue();
       renderActiveCard();
 
@@ -717,6 +723,7 @@ body {
       document.getElementById('sum-invited-count').textContent = invitedCount;
       document.getElementById('sum-rejected-count').textContent = rejectedCount;
       document.getElementById('sum-total-time').textContent = `${totalElapsedSec}s`;
+      if (window.doRobotyTrack) window.doRobotyTrack('screening_summary_viewed', { invited_count: invitedCount, rejected_count: rejectedCount, total_elapsed_sec: totalElapsedSec });
 
       const listEl = document.getElementById('summary-list');
       listEl.innerHTML = candidates.map((c, i) => {
@@ -745,6 +752,7 @@ body {
     function resetPrototype() {
       statuses = ['pending', 'pending', 'pending', 'pending'];
       totalElapsedSec = 0;
+      if (window.doRobotyTrack) window.doRobotyTrack('screening_reset', {});
       backToQueue();
       selectCandidate(0);
     }
