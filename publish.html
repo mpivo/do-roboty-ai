@@ -731,6 +731,28 @@ html, body { overflow-x: clip; }
             </div>
           </div>
 
+          <!-- BLOCK 5: PRZYKŁADOWY PROJEKT KANDYDATA -->
+          <div class="form-block">
+            <span class="block-eyebrow">Krok 05 · Przykład własnej pracy</span>
+            <h2 class="block-title">Czy kandydat powinien dołączyć projekt?</h2>
+
+            <div class="field-group">
+              <label class="field-label">Tryb uzupełnienia projektowego</label>
+              <div class="pill-selector-grid" id="project-requirement-pills">
+                <button type="button" class="select-pill active" onclick="selectProjectRequirement('optional', this); updateLivePreview()">Opcjonalnie — kandydat sam decyduje</button>
+                <button type="button" class="select-pill" onclick="selectProjectRequirement('required', this); updateLivePreview()">Wymagane — brak projektu odrzuca aplikację</button>
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-bottom: 0;">
+              <label class="field-label" for="project-description">Co kandydat ma opisać? (przykładowa instrukcja do podglądu)</label>
+              <textarea id="project-description" class="apple-textarea ph-no-capture" data-ph-no-capture="true" maxlength="600" oninput="updateLivePreview()">Podaj link do swojego projektu lub pracy. Opisz, za co byłeś odpowiedzialny, co samodzielnie zaprojektowałeś lub wdrożyłeś, jakie miałeś ograniczenia i jaki wymierny rezultat osiągnąłeś. Nie podawaj poufnych danych ani kodu objętych NDA.</textarea>
+              <p class="field-hint">
+                💡 Kandydat ma maksymalnie 600 znaków. System oceni, czy odpowiedź jest konkretna i powiązana z doświadczeniem: zakres odpowiedzialności, techniczne decyzje, ograniczenia, rezultaty oraz wiarygodność informacji. Ostateczną decyzję podejmuje Tech Lead.
+              </p>
+            </div>
+          </div>
+
           <button type="submit" class="submit-btn-large">Opublikuj ofertę i uruchom weryfikację →</button>
           <p style="text-align: center; font-size: 12.5px; color: var(--sk-text-tertiary); margin-top: 12px;">
             Publikacja w 2 godziny · Gwarancja 100% zwrotu, jeśli żaden z min. 3 zaproszonych kandydatów nie przejdzie 1. rozmowy
@@ -758,6 +780,7 @@ html, body { overflow-x: clip; }
                   <div id="prev-role-title" style="font-weight: 600; font-size: 16px; color: var(--sk-body-text);">Senior AI Inference Engineer</div>
                   <div id="prev-company-meta" style="font-size: 13px; color: var(--sk-text-secondary); margin-top: 2px;">Twoja Firma · Senior (5–8 lat) · 100% Zdalnie</div>
                   <div id="prev-stack-list" style="font-size: 12.5px; color: var(--sk-text-secondary); margin-top: 8px; font-family: var(--font-mono);">vLLM · Triton · pgvector / HNSW</div>
+                  <div id="prev-project-requirement" style="font-size: 12px; color: var(--sk-emerald); margin-top: 8px; font-weight: 700;">Przykład projektu: opcjonalny</div>
                 </div>
                 <div style="text-align: right; flex-shrink: 0;">
                   <div id="prev-salary" style="font-weight: 700; color: var(--sk-body-text); font-size: 15px;">32 000 – 46 000 zł</div>
@@ -829,6 +852,15 @@ html, body { overflow-x: clip; }
     };
 
     let activeCategory = 'Build';
+    let activeProjectRequirement = 'optional';
+
+    function selectProjectRequirement(mode, btn) {
+      activeProjectRequirement = mode;
+      selectSinglePill('project-requirement-pills', btn);
+      if (window.doRobotyTrack) {
+        window.doRobotyTrack('offer_project_requirement_selected', { project_requirement: mode });
+      }
+    }
 
     function selectCategory(cat, btn) {
       activeCategory = cat;
@@ -884,6 +916,13 @@ html, body { overflow-x: clip; }
       document.getElementById('prev-stack-list').textContent = activeChips.length ? activeChips.join(' · ') : 'Wskaż technologie po lewej stronie';
       document.getElementById('prev-salary').textContent = `${formatPLN(salMin)} – ${formatPLN(salMax)} zł`;
       document.getElementById('prev-contract').textContent = contract;
+
+      const projectRequirement = document.getElementById('prev-project-requirement');
+      if (projectRequirement) {
+        projectRequirement.textContent = activeProjectRequirement === 'required'
+          ? 'Przykład projektu: wymagany'
+          : 'Przykład projektu: opcjonalny';
+      }
     }
 
     function appendStrongText(parent, text) {
@@ -908,6 +947,8 @@ html, body { overflow-x: clip; }
       appendStrongText(summaryEl, company);
       summaryEl.appendChild(document.createTextNode(' zostało zapisane z modułem weryfikacji '));
       appendStrongText(summaryEl, activeCategory + ' AI');
+      summaryEl.appendChild(document.createTextNode('. Projekt kandydata: '));
+      appendStrongText(summaryEl, activeProjectRequirement === 'required' ? 'wymagany' : 'opcjonalny');
       summaryEl.appendChild(document.createTextNode('. Potwierdzenie oraz link do panelu oceny 60s wyślemy na adres '));
       appendStrongText(summaryEl, email);
       summaryEl.appendChild(document.createTextNode(' w ciągu 2 godzin.'));
