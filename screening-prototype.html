@@ -625,13 +625,18 @@ html, body { overflow-x: clip; }
             <span id="cand-status-pill" class="status-badge badge-pending">Do oceny</span>
           </div>
           <div class="screening-prompt-box">
-            <strong>Pytanie rekrutacyjne:</strong> „Opisz najtrudniejszy kompromis architektoniczny (latencja vs koszt tokenów, fine-tuning vs RAG, failover API), przed jakim stanąłeś na produkcji. Jaki był objaw awarii i jakie dwie alternatywy odrzuciłeś?”
+            <strong>Pytanie weryfikacyjne dla kandydata:</strong> „Opisz najtrudniejszy kompromis architektoniczny (latencja vs koszt tokenów, fine-tuning vs RAG, chunking vs context window, failover API), przed jakim stanąłeś na produkcji. Jaki był objaw awarii i jakie dwie alternatywy odrzuciłeś?”
           </div>
         </div>
 
         <div class="screening-card-body">
-          <span class="defense-label">Obrona kompromisu architektonicznego (bez CV i bez Match Score)</span>
+          <span class="defense-label">Odpowiedź na pytanie weryfikacyjne (bez CV i bez dopasowania automatycznego)</span>
           <p id="cand-defense-text" class="defense-quote"></p>
+
+          <div id="cand-project-panel" style="margin: 18px 0 0; padding: 14px 16px; border: 1px solid rgba(0,0,0,.08); border-radius: 14px; background: rgba(255,255,255,.72);">
+            <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--sk-text-secondary); text-transform: uppercase; margin-bottom: 7px;">Opcjonalny przykład pracy · link i opis do 600 znaków</div>
+            <div id="cand-project-content"></div>
+          </div>
 
           <div id="cand-signals" class="signal-pills"></div>
 
@@ -713,6 +718,10 @@ html, body { overflow-x: clip; }
         id: 'KANDYDAT #01',
         roleTag: 'Inference / vLLM',
         defense: '„Nasz endpoint FastAPI nad modelem 70B dławił się przy 18 równoległych zapytaniach — p99 latency skakało do 4.2s przez brak ciągłego batchingu. Zrezygnowaliśmy z dodawania kolejnych replik na zwykłym PyTorch (za drogi VRAM) i z własnego kolejkowania w Redisie. Przenieśliśmy inferencję na Triton + vLLM z PagedAttention i kwantyzacją AWQ 4-bit: p99 spadło do 410ms przy zachowaniu tej samej liczby GPU.”',
+        optionalProject: {
+          link: 'github.com/tb-inference/serving-platform',
+          description: 'Projekt: platforma serwowania modelu 70B. Byłem odpowiedzialny za architekturę i wdrożenie inferencji. Samodzielnie zaprojektowałem batching, ograniczyłem zużycie pamięci GPU i dodałem monitoring opóźnień. Dowiozłem spadek p99 z 4,2 s do 410 ms bez zwiększania liczby kart.'
+        },
         signals: ['Objaw: p99 4.2s przy 18 req', 'Odrzucono: repliki PyTorch + Redis queue', 'Wynik: 410ms na Triton + vLLM'],
         realName: 'Tomasz B. · Lead AI Inference Architect (9 lat exp)',
         realDetails: 'GitHub: github.com/tb-inference (kernele Triton) · Stawka: 48 000 zł B2B · Wolny termin: Jutro 10:00'
@@ -721,6 +730,7 @@ html, body { overflow-x: clip; }
         id: 'KANDYDAT #02',
         roleTag: 'Ogólne hasła AI',
         defense: '„W nowoczesnych projektach AI najważniejsze jest odpowiednie zbalansowanie wydajności, skalowalności oraz kosztów operacyjnych. Zawsze stosuję najlepsze praktyki prompt engineeringu, nowoczesne narzędzia LangChain oraz chmurowe bazy wektorowe, aby zapewnić użytkownikom najwyższą jakość odpowiedzi i niezawodność systemu produkcyjnego.”',
+        optionalProject: null,
         signals: ['Brak objawu awarii', 'Brak metryk przed/po', 'Brak odrzuconych alternatyw (wzorzec LLM)'],
         realName: 'Kandydat po kursie prompt engineeringu (ukryte przed odrzuceniem)',
         realDetails: 'Match Score w starym systemie: 89% (słowa kluczowe) · Brak wdrożeń produkcyjnych'
@@ -729,6 +739,10 @@ html, body { overflow-x: clip; }
         id: 'KANDYDAT #03',
         roleTag: 'Hybrid RAG / pgvector',
         defense: '„Czysty RAG na Pinecone mylił numery ID umów prawnych (42% błędnych trafień) i kosztował 12 000 $/mc przy 20 mln chunków. Odrzuciliśmy budowę własnego klastra Milvus (zbyt duży narzut ops) oraz zwiększanie okna kontekstowego GPT-4o (koszt x4). Wdrożyliśmy hybrydę PostgreSQL pgvector (HNSW) + BM25 i lekki reranker na CPU — koszty spadły o 64%, a p95 ustabilizowało się na 620ms.”',
+        optionalProject: {
+          link: 'github.com/mk-pgvector/legal-search',
+          description: 'Projekt: wyszukiwarka dokumentów prawnych. Byłem odpowiedzialny za indeksowanie, porządkowanie danych i testy jakości. Ograniczyłem problem błędnych identyfikatorów przez hybrydowe wyszukiwanie i własny sposób oceny trafności. Dowiozłem 64% niższe koszty i stabilny czas odpowiedzi poniżej 620 ms.'
+        },
         signals: ['Objaw: 42% błędów na ID umów', 'Odrzucono: Milvus + duże okno GPT-4o', 'Wynik: -64% kosztów, p95 620ms'],
         realName: 'Michał K. · Senior AI Systems Engineer (8 lat exp)',
         realDetails: 'GitHub: github.com/mk-pgvector · Stawka: 38 000 zł B2B · Wolny termin: Czwartek 14:00'
@@ -737,6 +751,7 @@ html, body { overflow-x: clip; }
         id: 'KANDYDAT #04',
         roleTag: 'Multi-GPU / Slurm',
         defense: '„Podczas treningu FSDP na 64x H100 utylizacja GPU spadała do 52% przez blokady komunikacji AllReduce. Odrzuciliśmy zmniejszenie batch size (psuło zbieżność) oraz przejście na asymetryczny pipeline parallelism. Przebudowaliśmy topologię NCCL pod InfiniBand i włączyliśmy gradient checkpointing z nakładkowaniem komunikacji — utylizacja wzrosła do 91%.”',
+        optionalProject: null,
         signals: ['Objaw: 52% utylizacji GPU (AllReduce)', 'Odrzucono: mniejszy batch / pipeline', 'Wynik: 91% utylizacji na 64x H100'],
         realName: 'Krzysztof W. · MLOps & Cluster Architect (10 lat exp)',
         realDetails: 'GitHub: github.com/kw-slurm-nccl · Stawka: 44 000 zł B2B · Wolny termin: Piątek 11:30'
@@ -793,6 +808,20 @@ html, body { overflow-x: clip; }
       pill.className = 'status-badge ' + (st === 'invited' ? 'badge-invited' : (st === 'rejected' ? 'badge-rejected' : 'badge-pending'));
 
       document.getElementById('cand-defense-text').textContent = c.defense;
+
+      const projectContent = document.getElementById('cand-project-content');
+      if (c.optionalProject) {
+        projectContent.innerHTML = `
+          <div style="font-weight: 700; color: var(--sk-body-text); margin-bottom: 5px;">
+            <a href="https://${c.optionalProject.link}" target="_blank" rel="noopener noreferrer" style="color: var(--sk-link-blue); text-decoration: none;">${c.optionalProject.link} ↗</a>
+          </div>
+          <div style="font-size: 13.5px; line-height: 1.55; color: var(--sk-text-secondary);">${c.optionalProject.description}</div>
+          <div style="margin-top: 8px; font-size: 12px; color: var(--sk-emerald); font-weight: 700;">Przykład uzupełniony · ocena projektu jest dodatkową informacją</div>
+        `;
+      } else {
+        projectContent.innerHTML = '<div style="font-size: 13.5px; color: var(--sk-text-secondary);">Nie uzupełniono. Pole opcjonalne — kandydat nadal może przejść dalej na podstawie odpowiedzi i pozostałych informacji.</div>';
+      }
+
       document.getElementById('cand-signals').innerHTML = c.signals
         .map(sig => `<span class="signal-pill">${sig}</span>`)
         .join('');
