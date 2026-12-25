@@ -1166,11 +1166,11 @@ html, body { overflow-x: clip; }
         <!-- Left Pill Selectors -->
         <div class="viewer-pills">
           <button class="viewer-pill-btn active" onclick="switchViewerTab(0, this)">
-            <span>1. Audyt Repozytorium</span>
+            <span>1. Przykładowy projekt</span>
             <span>→</span>
           </button>
           <button class="viewer-pill-btn" onclick="switchViewerTab(1, this)">
-            <span>2. Obrona Kompromisu</span>
+            <span>2. Audyt Repozytorium · opcjonalnie</span>
             <span>→</span>
           </button>
           <button class="viewer-pill-btn" onclick="switchViewerTab(2, this)">
@@ -1817,19 +1817,19 @@ html, body { overflow-x: clip; }
     ];
     const viewerData = [
       {
-        badge: 'MODUŁ 01 · AUDYT TECHNICZNY',
-        tag: 'Automatyczna weryfikacja',
-        title: 'Weryfikacja realnych wdrożeń w kodzie',
-        desc: 'System nie szuka jedynie haseł „AI” w PDF-ie. Analizujemy faktyczne wzorce pracy z modelami: konfiguracje serwerów inferencji (vLLM, Triton), optymalizację pamięci GPU, mechanizmy retry/failover dla API LLM oraz pracę na dużych indeksach wektorowych.',
-        footer: '✓ Wykryto: Triton Kernels, FlashAttention-2, CUDA 12.4',
+        badge: 'MODUŁ 01 · PRZYKŁADOWY PROJEKT',
+        tag: 'Do 600 znaków',
+        title: 'Zobacz realną pracę i jej rezultat',
+        desc: 'Kandydat podaje link do projektu i opisuje: za co odpowiadał, co samodzielnie zaprojektował lub wdrożył, jakie napotkał ograniczenia oraz jaki rezultat osiągnął. System ocenia konkretność i wiarygodność odpowiedzi; ostateczną decyzję podejmuje Tech Lead.',
+        footer: '✓ Ocena: zakres odpowiedzialności, techniczne decyzje i rezultat',
         step: 'Krok 1 z 4'
       },
       {
-        badge: 'MODUŁ 02 · ARCHITEKTURA',
-        tag: 'Limit 1500 znaków',
-        title: 'Obrona Kompromisu zamiast pustego CV',
-        desc: 'Każdy kandydat musi odpowiedzieć na jedno twarde pytanie sytuacyjne dopasowane do kategorii roli (Build, Apply lub Lead). Wskazuje konkretny objaw awarii produkcyjnej oraz dwie alternatywy, które świadomie odrzucił.',
-        footer: '✓ Odporność na halucynacje ChatGPT: 86,7% skuteczności',
+        badge: 'MODUŁ 02 · AUDYT REPOZYTORIUM',
+        tag: 'Opcjonalnie',
+        title: 'Zweryfikuj dowody z pracy w kodzie',
+        desc: 'Jeżeli pracodawca włączy ten element, kandydat udostępnia link do własnego projektu. System sprawdza, czy materiały potwierdzają rzeczywisty zakres odpowiedzialności i zastosowanie technologii. Kandydat nie musi ujawniać poufnego kodu ani naruszać NDA.',
+        footer: '✓ Audyt repozytorium jest krokem opcjonalnym',
         step: 'Krok 2 z 4'
       },
       {
