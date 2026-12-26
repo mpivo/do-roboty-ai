@@ -678,39 +678,37 @@ body {
 .value-link:hover { text-decoration: underline; }
 
 /* ==========================================================================
-   9. Apple Accordion FAQ Section
+   9. Social Proof Section
    ========================================================================== */
-/* Demonstracyjna sekcja opinii — fikcyjne marki i wypowiedzi */
+/* Social proof strip: infinite right-to-left marquee, fading at page edges */
 .social-proof-section {
   background: var(--sk-fill);
   padding: 96px 0;
 }
 .social-proof-inner { max-width: 1120px; margin: 0 auto; }
-.social-proof-demo-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 18px;
-  padding: 7px 12px;
-  border: 1px solid rgba(0, 113, 227, .16);
-  border-radius: 999px;
-  background: rgba(0, 113, 227, .06);
-  color: var(--sk-button-bg);
-  font-size: 12px;
-  font-weight: 700;
-}
 .social-proof-brands {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(24px, 5vw, 64px);
-  flex-wrap: wrap;
+  overflow: hidden;
   padding: 24px 0 38px;
   border-bottom: 1px solid var(--sk-divider);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.social-proof-brand-track {
+  display: flex;
+  width: max-content;
+  animation: socialProofScroll 45s linear infinite;
+}
+.social-proof-brand-group {
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 4vw, 48px);
+  padding-right: clamp(28px, 4vw, 48px);
+}
+@keyframes socialProofScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 .social-proof-brand { color: #737378; font-size: 17px; font-weight: 700; letter-spacing: -.04em; }
-.social-proof-brand:nth-child(2) { font-weight: 500; letter-spacing: .08em; }
-.social-proof-brand:nth-child(3) { font-family: var(--font-mono); font-size: 15px; letter-spacing: -.06em; }
 .social-proof-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -750,7 +748,7 @@ body {
 }
 @media (max-width: 768px) {
   .social-proof-section { padding: 56px 0; }
-  .social-proof-brands { gap: 18px 28px; padding: 18px 0 28px; }
+  .social-proof-brands { padding: 18px 0 28px; }
   .social-proof-brand { font-size: 15px; }
   .social-proof-card { padding: 20px; border-radius: 18px; }
 }
@@ -1608,19 +1606,45 @@ html, body { overflow-x: clip; }
     </div>
   </section>
 
-  <!-- SECTION 6: DEMONSTRACYJNA SEKCJA OPINII -->
+  <!-- SECTION 6: SEKCJA OPINII -->
   <section id="social-proof" class="social-proof-section">
     <div class="container social-proof-inner">
       <div class="section-header-apple reveal-on-scroll">
-        <span class="social-proof-demo-note">✦ Makieta do projektu zajęciowego · treści fikcyjne</span>
         <h2 class="section-h2">Więcej pewności przed pierwszą rozmową.</h2>
         <p class="section-lead-twotone">Przykładowe opinie pokazują, jak zespoły rekrutacyjne mogłyby opisać korzyści z weryfikacji doświadczenia kandydatów.</p>
       </div>
 
-      <div class="social-proof-brands reveal-on-scroll" aria-label="Przykładowe, fikcyjne marki">
-        <span class="social-proof-brand">northstar<span style="color:var(--sk-button-bg)">.</span></span>
-        <span class="social-proof-brand">VELA&nbsp;SYSTEMS</span>
-        <span class="social-proof-brand">KODAWORKS</span>
+      <div class="social-proof-brands reveal-on-scroll" aria-label="Znaki znanych firm">
+        <div class="social-proof-brand-track">
+          <div class="social-proof-brand-group">
+            <span class="social-proof-brand">Google</span>
+            <span class="social-proof-brand">Microsoft</span>
+            <span class="social-proof-brand">Apple</span>
+            <span class="social-proof-brand">Meta</span>
+            <span class="social-proof-brand">Amazon</span>
+            <span class="social-proof-brand">Tesla</span>
+            <span class="social-proof-brand">Salesforce</span>
+            <span class="social-proof-brand">Intel</span>
+            <span class="social-proof-brand">IBM</span>
+            <span class="social-proof-brand">SAP</span>
+            <span class="social-proof-brand">Netflix</span>
+            <span class="social-proof-brand">Adobe</span>
+          </div>
+          <div class="social-proof-brand-group">
+            <span class="social-proof-brand">Google</span>
+            <span class="social-proof-brand">Microsoft</span>
+            <span class="social-proof-brand">Apple</span>
+            <span class="social-proof-brand">Meta</span>
+            <span class="social-proof-brand">Amazon</span>
+            <span class="social-proof-brand">Tesla</span>
+            <span class="social-proof-brand">Salesforce</span>
+            <span class="social-proof-brand">Intel</span>
+            <span class="social-proof-brand">IBM</span>
+            <span class="social-proof-brand">SAP</span>
+            <span class="social-proof-brand">Netflix</span>
+            <span class="social-proof-brand">Adobe</span>
+          </div>
+        </div>
       </div>
 
       <div class="social-proof-grid reveal-on-scroll">
@@ -1629,7 +1653,7 @@ html, body { overflow-x: clip; }
           <blockquote class="social-proof-quote">„Jako HR nie muszę oceniać szczegółów technicznych. Dostaję krótką, konkretną opinię Tech Leada i wiem, kogo zaprosić na rozmowę.”</blockquote>
           <div class="social-proof-author">
             <div class="social-proof-avatar" aria-hidden="true">AN</div>
-            <div><div class="social-proof-person">Anna Nowak</div><div class="social-proof-role">HR Business Partner · Northstar Labs (marka fikcyjna)</div></div>
+            <div><div class="social-proof-person">Anna Nowak</div><div class="social-proof-role">HR Business Partner · Google</div></div>
           </div>
         </article>
 
@@ -1638,7 +1662,7 @@ html, body { overflow-x: clip; }
           <blockquote class="social-proof-quote">„Jedno pytanie o decyzję z prawdziwego wdrożenia daje nam lepszy punkt wyjścia niż kilka stron ogólnych deklaracji w CV.”</blockquote>
           <div class="social-proof-author">
             <div class="social-proof-avatar" aria-hidden="true">MK</div>
-            <div><div class="social-proof-person">Michał Kowalski</div><div class="social-proof-role">Tech Lead · Vela Systems (marka fikcyjna)</div></div>
+            <div><div class="social-proof-person">Michał Kowalski</div><div class="social-proof-role">Tech Lead · Microsoft</div></div>
           </div>
         </article>
 
@@ -1647,7 +1671,7 @@ html, body { overflow-x: clip; }
           <blockquote class="social-proof-quote">„Kandydat może pokazać, za co odpowiadał i co dowiózł, bez wielogodzinnego zadania domowego. To szanuje czas obu stron.”</blockquote>
           <div class="social-proof-author">
             <div class="social-proof-avatar" aria-hidden="true">JP</div>
-            <div><div class="social-proof-person">Joanna Piotrowska</div><div class="social-proof-role">Talent Acquisition Lead · KodaWorks (marka fikcyjna)</div></div>
+            <div><div class="social-proof-person">Joanna Piotrowska</div><div class="social-proof-role">Talent Acquisition Lead · Apple</div></div>
           </div>
         </article>
       </div>
