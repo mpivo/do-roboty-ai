@@ -680,6 +680,81 @@ body {
 /* ==========================================================================
    9. Apple Accordion FAQ Section
    ========================================================================== */
+/* Demonstracyjna sekcja opinii — fikcyjne marki i wypowiedzi */
+.social-proof-section {
+  background: var(--sk-fill);
+  padding: 96px 0;
+}
+.social-proof-inner { max-width: 1120px; margin: 0 auto; }
+.social-proof-demo-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 7px 12px;
+  border: 1px solid rgba(0, 113, 227, .16);
+  border-radius: 999px;
+  background: rgba(0, 113, 227, .06);
+  color: var(--sk-button-bg);
+  font-size: 12px;
+  font-weight: 700;
+}
+.social-proof-brands {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 5vw, 64px);
+  flex-wrap: wrap;
+  padding: 24px 0 38px;
+  border-bottom: 1px solid var(--sk-divider);
+}
+.social-proof-brand { color: #737378; font-size: 17px; font-weight: 700; letter-spacing: -.04em; }
+.social-proof-brand:nth-child(2) { font-weight: 500; letter-spacing: .08em; }
+.social-proof-brand:nth-child(3) { font-family: var(--font-mono); font-size: 15px; letter-spacing: -.06em; }
+.social-proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+.social-proof-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 285px;
+  padding: 24px;
+  border: 1px solid rgba(0, 0, 0, .07);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0,0,0,.04);
+}
+.social-proof-quote-mark { margin-bottom: 14px; color: var(--sk-button-bg); font-family: Georgia, serif; font-size: 38px; line-height: .8; }
+.social-proof-quote { flex: 1; margin: 0 0 24px; color: var(--sk-body-text); font-size: 16px; line-height: 1.55; letter-spacing: -.01em; }
+.social-proof-author { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,.07); }
+.social-proof-avatar {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f2f3f5;
+  color: #525257;
+  font-size: 12px;
+  font-weight: 700;
+}
+.social-proof-person { color: var(--sk-body-text); font-size: 13px; font-weight: 700; }
+.social-proof-role { margin-top: 3px; color: var(--sk-text-secondary); font-size: 12px; }
+@media (max-width: 900px) {
+  .social-proof-grid { grid-template-columns: 1fr; }
+  .social-proof-card { min-height: 0; }
+}
+@media (max-width: 768px) {
+  .social-proof-section { padding: 56px 0; }
+  .social-proof-brands { gap: 18px 28px; padding: 18px 0 28px; }
+  .social-proof-brand { font-size: 15px; }
+  .social-proof-card { padding: 20px; border-radius: 18px; }
+}
+
 .faq-container {
   max-width: 920px;
   margin: 0 auto;
@@ -1533,7 +1608,53 @@ html, body { overflow-x: clip; }
     </div>
   </section>
 
-  <!-- SECTION 6: APPLE-STYLE EXPANDABLE FAQ -->
+  <!-- SECTION 6: DEMONSTRACYJNA SEKCJA OPINII -->
+  <section id="social-proof" class="social-proof-section">
+    <div class="container social-proof-inner">
+      <div class="section-header-apple reveal-on-scroll">
+        <span class="social-proof-demo-note">✦ Makieta do projektu zajęciowego · treści fikcyjne</span>
+        <h2 class="section-h2">Więcej pewności przed pierwszą rozmową.</h2>
+        <p class="section-lead-twotone">Przykładowe opinie pokazują, jak zespoły rekrutacyjne mogłyby opisać korzyści z weryfikacji doświadczenia kandydatów.</p>
+      </div>
+
+      <div class="social-proof-brands reveal-on-scroll" aria-label="Przykładowe, fikcyjne marki">
+        <span class="social-proof-brand">northstar<span style="color:var(--sk-button-bg)">.</span></span>
+        <span class="social-proof-brand">VELA&nbsp;SYSTEMS</span>
+        <span class="social-proof-brand">KODAWORKS</span>
+      </div>
+
+      <div class="social-proof-grid reveal-on-scroll">
+        <article class="social-proof-card">
+          <div class="social-proof-quote-mark" aria-hidden="true">“</div>
+          <blockquote class="social-proof-quote">„Jako HR nie muszę oceniać szczegółów technicznych. Dostaję krótką, konkretną opinię Tech Leada i wiem, kogo zaprosić na rozmowę.”</blockquote>
+          <div class="social-proof-author">
+            <div class="social-proof-avatar" aria-hidden="true">AN</div>
+            <div><div class="social-proof-person">Anna Nowak</div><div class="social-proof-role">HR Business Partner · Northstar Labs (marka fikcyjna)</div></div>
+          </div>
+        </article>
+
+        <article class="social-proof-card">
+          <div class="social-proof-quote-mark" aria-hidden="true">“</div>
+          <blockquote class="social-proof-quote">„Jedno pytanie o decyzję z prawdziwego wdrożenia daje nam lepszy punkt wyjścia niż kilka stron ogólnych deklaracji w CV.”</blockquote>
+          <div class="social-proof-author">
+            <div class="social-proof-avatar" aria-hidden="true">MK</div>
+            <div><div class="social-proof-person">Michał Kowalski</div><div class="social-proof-role">Tech Lead · Vela Systems (marka fikcyjna)</div></div>
+          </div>
+        </article>
+
+        <article class="social-proof-card">
+          <div class="social-proof-quote-mark" aria-hidden="true">“</div>
+          <blockquote class="social-proof-quote">„Kandydat może pokazać, za co odpowiadał i co dowiózł, bez wielogodzinnego zadania domowego. To szanuje czas obu stron.”</blockquote>
+          <div class="social-proof-author">
+            <div class="social-proof-avatar" aria-hidden="true">JP</div>
+            <div><div class="social-proof-person">Joanna Piotrowska</div><div class="social-proof-role">Talent Acquisition Lead · KodaWorks (marka fikcyjna)</div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: APPLE-STYLE EXPANDABLE FAQ -->
   <section id="faq" class="section-alt">
     <div class="container faq-container">
       
